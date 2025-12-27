@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 30 20% 98%;
+    --foreground: 25 30% 8%;
+
+    --card: 30 30% 99%;
+    --card-foreground: 25 30% 8%;
+
+    --popover: 30 30% 99%;
+    --popover-foreground: 25 30% 8%;
+
+    --primary: 24 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 30 25% 94%;
+    --secondary-foreground: 25 30% 15%;
+
+    --muted: 30 20% 92%;
+    --muted-foreground: 25 15% 45%;
+
+    --accent: 350 85% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 25% 90%;
+    --input: 30 25% 90%;
+    --ring: 24 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom HN tokens */
+    --hn-orange: 24 100% 50%;
+    --hn-orange-light: 24 100% 95%;
+    --hn-orange-glow: 24 100% 60%;
+    --hn-cream: 35 50% 97%;
+    --hn-ember: 15 90% 55%;
+    --hn-gold: 40 95% 55%;
+    
+    /* Gradient tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(24 100% 50%), hsl(15 90% 55%));
+    --gradient-accent: linear-gradient(135deg, hsl(350 85% 60%), hsl(24 100% 50%));
+    --gradient-subtle: linear-gradient(180deg, hsl(30 30% 99%), hsl(30 25% 96%));
+    --gradient-glow: radial-gradient(ellipse at top, hsl(24 100% 50% / 0.15), transparent 50%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px hsl(25 30% 8% / 0.04);
+    --shadow-md: 0 4px 12px hsl(25 30% 8% / 0.08);
+    --shadow-lg: 0 12px 40px hsl(25 30% 8% / 0.12);
+    --shadow-glow: 0 0 40px hsl(24 100% 50% / 0.2);
+
+    --sidebar-background: 30 20% 98%;
+    --sidebar-foreground: 25 30% 25%;
+    --sidebar-primary: 24 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 30 25% 94%;
+    --sidebar-accent-foreground: 25 30% 15%;
+    --sidebar-border: 30 25% 90%;
+    --sidebar-ring: 24 100% 50%;
+  }
+
+  .dark {
+    --background: 25 25% 6%;
+    --foreground: 30 30% 95%;
+
+    --card: 25 22% 10%;
+    --card-foreground: 30 30% 95%;
+
+    --popover: 25 22% 10%;
+    --popover-foreground: 30 30% 95%;
+
+    --primary: 24 100% 55%;
+    --primary-foreground: 25 25% 6%;
+
+    --secondary: 25 18% 15%;
+    --secondary-foreground: 30 25% 90%;
+
+    --muted: 25 18% 18%;
+    --muted-foreground: 30 15% 55%;
+
+    --accent: 350 80% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 18% 18%;
+    --input: 25 18% 18%;
+    --ring: 24 100% 55%;
+
+    --hn-orange: 24 100% 55%;
+    --hn-orange-light: 24 50% 15%;
+    --hn-orange-glow: 24 100% 60%;
+    --hn-cream: 25 20% 12%;
+    --hn-ember: 15 85% 50%;
+    --hn-gold: 40 90% 50%;
+    
+    --gradient-primary: linear-gradient(135deg, hsl(24 100% 55%), hsl(15 85% 50%));
+    --gradient-accent: linear-gradient(135deg, hsl(350 80% 55%), hsl(24 100% 55%));
+    --gradient-subtle: linear-gradient(180deg, hsl(25 22% 12%), hsl(25 20% 8%));
+    --gradient-glow: radial-gradient(ellipse at top, hsl(24 100% 55% / 0.2), transparent 50%);
+    
+    --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.2);
+    --shadow-md: 0 4px 12px hsl(0 0% 0% / 0.3);
+    --shadow-lg: 0 12px 40px hsl(0 0% 0% / 0.4);
+    --shadow-glow: 0 0 60px hsl(24 100% 55% / 0.3);
+
+    --sidebar-background: 25 25% 8%;
+    --sidebar-foreground: 30 25% 90%;
+    --sidebar-primary: 24 100% 55%;
+    --sidebar-primary-foreground: 25 25% 6%;
+    --sidebar-accent: 25 18% 15%;
+    --sidebar-accent-foreground: 30 25% 90%;
+    --sidebar-border: 25 18% 18%;
+    --sidebar-ring: 24 100% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: var(--gradient-glow);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .hn-header {
+    background: var(--gradient-primary);
+    @apply shadow-lg;
+  }
+
+  .hn-post-item {
+    @apply py-3 px-4 transition-all duration-200 cursor-pointer;
+    @apply hover:bg-secondary/60 hover:shadow-sm;
+    @apply border-l-2 border-transparent hover:border-primary;
+  }
+
+  .hn-upvote {
+    @apply text-muted-foreground hover:text-primary transition-all duration-200 cursor-pointer;
+    @apply hover:scale-110 active:scale-95;
+  }
+
+  .hn-link {
+    @apply text-foreground hover:text-primary transition-colors duration-200;
+  }
+
+  .hn-meta {
+    @apply text-sm text-muted-foreground;
+  }
+
+  .hn-domain {
+    @apply text-xs text-muted-foreground/70 font-mono;
+  }
+
+  .hn-comment {
+    @apply border-l-2 border-primary/30 pl-4 py-3 hover:border-primary/60 transition-colors;
+  }
+
+  .ai-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium;
+    background: var(--gradient-primary);
+    @apply text-primary-foreground shadow-sm;
+  }
+
+  .ai-context-card {
+    @apply p-4 rounded-xl border border-primary/20 relative overflow-hidden;
+    background: linear-gradient(135deg, hsl(var(--hn-orange-light)), hsl(var(--card)));
+  }
+
+  .ai-context-card::before {
+    content: '';
+    @apply absolute inset-0 opacity-50;
+    background: var(--gradient-glow);
+  }
+
+  .glass-card {
+    @apply backdrop-blur-xl bg-card/80 border border-border/50 shadow-lg;
+  }
+
+  .glow-button {
+    @apply relative overflow-hidden;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-button::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: var(--gradient-accent);
+  }
+
+  .glow-button:hover::before {
+    @apply opacity-10;
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-card {
+    @apply p-4 rounded-xl bg-secondary/50 border border-border/50;
+    @apply hover:bg-secondary/80 transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .animate-pulse-subtle {
+    animation: pulseSubtle 2s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulseSubtle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  @keyframes glow {
+    from { box-shadow: 0 0 20px hsl(var(--hn-orange) / 0.3); }
+    to { box-shadow: 0 0 40px hsl(var(--hn-orange) / 0.5); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+}
