@@ -1,73 +1,69 @@
-# Welcome to your Lovable project
+# AI HackerNews
 
-## Project info
+<img src="https://github.com/user-attachments/assets/2ecd0063-3ad7-4eb7-ba23-c7e5b64fd080" alt="AI HackerNews Screenshot 1" />
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+<img src="https://github.com/user-attachments/assets/1d301998-f14b-4660-a47e-0b3cef6f47af" alt="AI HackerNews Screenshot 2" />
 
-## How can I edit this code?
+<img src="https://github.com/user-attachments/assets/9a761b2d-ce23-465c-9dce-b3cf5128950e" alt="AI HackerNews Screenshot 3" />
 
-There are several ways of editing your application.
+**AI HackerNews** – Hacker News, but on AI steroids!
 
-**Use Lovable**
+A modern, open-source Next.js clone of Hacker News with powerful AI features like instant summaries and smart recommendations.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Features
 
-Changes made via Lovable will be committed automatically to this repo.
+- Classic Hacker News layout (top, new, ask, show, jobs)
+- AI-generated story summaries
+- Smart "For You" recommendations
+- Comment sentiment analysis
+- Dark mode & fully responsive
+- Built with Next.js App Router, TypeScript, Tailwind CSS
 
-**Use your preferred IDE**
+## Tech Stack
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
+- Next.js (App Router)
 - TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- Tailwind CSS + shadcn/ui
+- Hacker News Firebase API
+- OpenAI / Vercel AI SDK
+- Vercel-ready deployment
 
-## How can I deploy this project?
+## Quick Start
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+### Prerequisites
+- Node.js 18+
+- OpenAI API key
 
-## Can I connect a custom domain to my Lovable project?
+### Installation
 
-Yes, you can!
+1. Clone the repo
+   <code>git clone https://github.com/Noob12345678900000/AI-HACKERNEWS.git
+   cd AI-HACKERNEWS</code>
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+2. Install dependencies
+   <code>npm install</code>
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+3. Add your keys in `.env.local`
+   <code>NEXT_PUBLIC_FIREBASE_API_URL=https://hacker-news.firebaseio.com/v0
+   OPENAI_API_KEY=your_key_here</code>
+
+4. Run locally
+   <code>npm run dev</code>
+
+Open http://localhost:3000
+
+## Deployment
+
+Deploy easily on Vercel:
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Noob12345678900000/AI-HACKERNEWS)
+
+## Contributing
+
+Contributions welcome! Fork, branch, and open a PR.
+
+## License
+
+MIT License
+
+Made by **l0n3ly** 🚀
